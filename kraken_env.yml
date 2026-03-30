@@ -1,0 +1,33 @@
+name: kraken_taxonomy
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+
+dependencies:
+  # core
+  - python=3.11
+  - pip
+
+  # taxonomy tools
+  - kraken2=2.1.3
+  - bracken=2.9
+
+  # common bioinformatics utils (useful for pipelines)
+  - seqkit
+  - pigz
+  - parallel
+  - samtools
+  - bedtools
+
+  # reporting / parsing
+  - pandas
+  - numpy
+
+  # optional but often needed
+  - wget
+  - curl
+  - coreutils
+
+  # pip-only tools (if needed)
+  - krakentools

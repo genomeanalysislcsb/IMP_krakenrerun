@@ -1,0 +1,55 @@
+Aim: Run kraken taxonomic classification for reads and contigs
+
+Input:
+	# for mg or mt: three input fastq files
+	
+		# mg or mg_Ext
+		r1 = "$sample/Preprocessing/mg.r1.preprocessed.fq.gz",
+        	r2 = "$sample/Preprocessing/mg.r2.preprocessed.fq.gz",
+        	se = "$sample/Preprocessing/{type}.se.preprocessed.fq.gz",
+
+		# mt or mt_Ext
+		rrna_r1 = "$sample/Preprocessing/mt.r1.trimmed.rrna.fq.gz" ,
+        	rrna_r2 = "$sample/Preprocessing/mt.r2.trimmed.rrna.fq.gz" 
+        	rrna_se = "$sample/Preprocessing/mt.se.trimmed.rrna.fq.gz" 
+	
+	# for sRNA_Int or sRNA_Ext: one fastq file
+	rrna_se = "$sample/Preprocessing/mt.se.preprocessed.fq.gz"
+
+	# contigs
+	contigs = $sample/Assembly/(mgmt|mg|mt).assembly.merged.fa	
+
+# in config
+sample = sample_name		# BHC01
+type = 				# (mg|mt|mg-Ext|mt-Ext|sRNA-Int|sRNA-Ext)
+krakendb =  			# /work/projects/imp/db/imp3/k2_core_nt_20250609	
+brakendb = $krakendb
+
+# output into
+kraken_outputdir =  Analysis/taxonomy/kraken_$krakendb/$type
+bracken_outputdir = Analysis/taxonomy/bracken_$brackendb/$type
+
+# implementation: use logic from those two snakemake rule files
+
+
+# directory structure to set up with `mkdir -p $dir` 
+${sample}
+├── Analysis
+│   └── taxonomy
+│       ├── bracken_$krakendb
+│       │   └── ${type}
+│       ├── kraken_$krakendb
+│       │   └── ${type}
+├── Assembly
+├── logs_cluster_jobs
+│   └── ${type}
+├── Preprocessing
+├── Stats
+│   └── ${type}
+└── status
+│   └── logs
+
+# use the following snakemake rule files
+- reads: kraken_reads.smk
+- contigs: kraken_contigs.smk 
+

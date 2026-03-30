@@ -1,0 +1,5 @@
+mkdir -p kraken_workflow/{scripts,envs,results}
+cd kraken_workflow
+
+micromamba activate /mnt/aiongpfs/users/pmay/micromamba/envs/kraken_taxonomy
+
