@@ -1,0 +1,17 @@
+bash run_kraken_taxonomy_clean_final_v6.sh \
+  --sample BHC01 \
+  --type mt \
+  --krakendb /work/projects/imp/db/imp3/k2_core_nt_20250609 \
+  --project-root /mnt/scratch/users/pmay/imp/krakenrerun \
+  --reads-r1 /mnt/isilon/projects/ecosystem_biology/expobiome/IMP/imp_ext_mg/BHC01/Preprocessing/mg.r1.preprocessed.fq.gz \
+  --reads-r2 /mnt/isilon/projects/ecosystem_biology/expobiome/IMP/imp_ext_mg/BHC01/Preprocessing/mg.r2.preprocessed.fq.gz \
+  --reads-se /mnt/isilon/projects/ecosystem_biology/expobiome/IMP/imp_ext_mg/BHC01/Preprocessing/mg.se.preprocessed.fq.gz \
+  --rrna-r1 /mnt/isilon/projects/ecosystem_biology/expobiome/IMP/imp_ext_mt/BHC01/Preprocessing/mt.r1.trimmed.rrna.fq.gz \
+  --rrna-r2 /mnt/isilon/projects/ecosystem_biology/expobiome/IMP/imp_ext_mt/BHC01/Preprocessing/mt.r2.trimmed.rrna.fq.gz \
+  --rrna-se /mnt/isilon/projects/ecosystem_biology/expobiome/IMP/imp_ext_mt/BHC01/Preprocessing/mt.se.trimmed.rrna.fq.gz \
+  --threads 32 \
+  --run-bracken \
+  --stage-mode symlink \
+  --combine-kreports /work/projects/imp/imp3/submodules/KrakenTools/combine_kreports.py \
+  --filter-script /work/projects/imp/imp3/workflow/scripts/filter_kraken_report.py \
+  --report-minimizer
