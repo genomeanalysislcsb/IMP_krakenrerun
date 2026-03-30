@@ -1,0 +1,37 @@
+# Workflow directory (handled separately)
+kraken_production_workflow/
+
+# Sample data directories (large files)
+imp/*/
+
+# Log files
+*.log
+*.err
+logs_cluster_jobs/
+
+# Temporary/cache files
+.DS_Store
+*.tmp
+*.swp
+*.swo
+*~
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment/virtual env
+.env
+.venv
+env/
+venv/
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
